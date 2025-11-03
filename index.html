@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+}
+
+
+.main-banner .banner {
+    background-color: #ff6600;
+  display: flex;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.main-banner .banner-content h1 {
+  font-size: 2.3em;
+  margin-bottom: 10px;
+}
+
+.main-banner .banner-content h3 {
+  font-weight: 400;
+  color: #d9e6f2;
+}
+
+.nav {
+  background-color: #000;
+  color: white;
+  width: 100%;
+  border-top: 3px solid #ff6600;
+  border-bottom: 3px solid #ff6600;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+}
+
+.brand .logo {
+  background-color: #ff6600;
+  color: white;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.brand span {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+#menu ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+#menu ul li {
+  position: relative;
+}
+
+#menu ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  padding: 10px 12px;
+  display: block;
+  transition: 0.3s;
+}
+
+#menu ul li a:hover {
+  background-color: #ff6600;
+  border-radius: 6px;
+}
+
+#menu ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #111;
+  min-width: 180px;
+  flex-direction: column;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+#menu ul ul li a {
+  padding: 10px;
+  border-bottom: 1px solid #222;
+}
+
+#menu ul ul li a:hover {
+  background-color: #ff6600;
+}
+
+#menu ul li:hover > ul {
+  display: flex;
+}
+
+#menu ul ul ul {
+  top: 0;
+  left: 100%;
+  border-radius: 6px;
+}
+
+#menu ul ul ul li a {
+  background-color: #111;
+}
+
+#menu ul ul li:hover > ul {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #menu ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #menu ul li {
+    width: 100%;
+  }
+
+  #menu ul li a {
+    width: 100%;
+  }
+
+  #menu ul ul {
+    position: static;
+    box-shadow: none;
+  }
+
+  #menu ul ul ul {
+    position: static;
+  }
+}
+/* ==== CÀI ĐẶT CHUNG ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  line-height: 1.6;
+}
+
+main {
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.95)
+    ),
+    url("cntt-background.jpg") center/cover no-repeat; /* nền có thể đổi ảnh */
+  padding: 80px 20px;
+}
+
+.container.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+
+.container.inner > div {
+  flex: 1 1 500px;
+}
+
+.container.inner span {
+  color: #ff6600;
+  font-weight: 600;
+  font-size: 1.1em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.container.inner h1 {
+  font-size: 2.2em;
+  color: #00264d;
+  margin: 15px 0;
+  line-height: 1.4;
+}
+
+.container.inner p {
+  color: #333;
+  font-size: 1em;
+}
+
+
+.hero-card {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-card img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+footer {
+  background-color: #000;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9em;
+  border-top: 3px solid #ff6600;
+}
+
+
+@media (max-width: 768px) {
+  .container.inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .container.inner > div {
+    flex: 1 1 100%;
+  }
+
+  .hero-card img {
+    max-width: 90%;
+  }
+
+  .container.inner h1 {
+    font-size: 1.8em;
+  }
+}
+    </style>
+</head>
+<body>
+    <header class="main-banner">
+        <div class="banner">
+            <div class="banner-content">
+                <h1>Khoa CNTT – Đại học Đại Nam</h1>
+                <marquee>Chào mừng bạn đến với khoa công nghệ thông tin</marquee>
+            </div>
+        </div>
+        <div class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="#">
+                    <div class="logo">CNTT-DNU</div>
+                    <span>Đại Nam</span>
+                </a>
+                <nav aria-label="chính">
+                    <div id="menu">
+                        <ul>
+                            <li><a href="index.html">Trang chủ</a></li>
+                            <li><a href="gioithieu.html">Giới thiệu</a></li>
+                            <li><a href="tintuc.html">Tin tức</a></li>
+                            <li><a href="lienhe.html">Liên hệ</a></li>
+                            <li>
+                                <a href="#">Đào tạo</a>
+                                <ul>
+                                    <li><a href="#">Đại học</a></li>
+                                    <li><a href="#">Thạc sĩ</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Sinh Viên</a>
+                                <ul>
+                                    <li><a href="#">CLB</a></li>
+                                    <li><a href="#">Học Bổng</a></li>
+                                    <li><a href="#">Việc Làm</a></li>
+                                </ul>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section>
+            <div class="container inner">
+      <div>
+        <span>🔥Khởi đầu mới tại khoa cntt</span> <br>
+        <h1>Chào mừng bạn đến với khoa công nghệ thông tin </h1>
+        <p>hãy kiên định với lựa chọn của mình khi học khoa CNTT</p>
+      </div>
+      <aside class="hero-card">
+        <img src="cntt-dnu.png" alt="cntt">
+        </section>
+    </main>
+    <footer> &copy; 2025 Hồ Huy Hoàng</footer>
+</body>
+</html>

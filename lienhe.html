@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+}
+
+
+.main-banner .banner {
+    background-color: #ff6600;
+  display: flex;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.main-banner .banner-content h1 {
+  font-size: 2.3em;
+  margin-bottom: 10px;
+}
+
+.main-banner .banner-content h3 {
+  font-weight: 400;
+  color: #d9e6f2;
+}
+
+.nav {
+  background-color: #000;
+  color: white;
+  width: 100%;
+  border-top: 3px solid #ff6600;
+  border-bottom: 3px solid #ff6600;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+}
+
+.brand .logo {
+  background-color: #ff6600;
+  color: white;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.brand span {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+#menu ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+#menu ul li {
+  position: relative;
+}
+
+#menu ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  padding: 10px 12px;
+  display: block;
+  transition: 0.3s;
+}
+
+#menu ul li a:hover {
+  background-color: #ff6600;
+  border-radius: 6px;
+}
+
+#menu ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #111;
+  min-width: 180px;
+  flex-direction: column;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+#menu ul ul li a {
+  padding: 10px;
+  border-bottom: 1px solid #222;
+}
+
+#menu ul ul li a:hover {
+  background-color: #ff6600;
+}
+
+#menu ul li:hover > ul {
+  display: flex;
+}
+
+#menu ul ul ul {
+  top: 0;
+  left: 100%;
+  border-radius: 6px;
+}
+
+#menu ul ul ul li a {
+  background-color: #111;
+}
+
+#menu ul ul li:hover > ul {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #menu ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #menu ul li {
+    width: 100%;
+  }
+
+  #menu ul li a {
+    width: 100%;
+  }
+
+  #menu ul ul {
+    position: static;
+    box-shadow: none;
+  }
+
+  #menu ul ul ul {
+    position: static;
+  }
+}
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:Arial, sans-serif; background:#f5f7fa; color:#222;}
+
+main {
+  display:flex; justify-content:center; align-items:center;
+  min-height:100vh; background:linear-gradient(135deg,#e3f2fd,#ffffff);
+}
+
+section {
+  background:#fff; padding:30px 40px; border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  width:100%; max-width:450px;
+}
+
+h2 {
+  text-align:center; margin-bottom:20px; color:#003366;
+}
+
+form {
+  display:flex; flex-direction:column; gap:12px;
+}
+
+label {
+  font-weight:bold; margin-bottom:5px;
+}
+
+input, textarea {
+  width:100%; padding:10px; border:1px solid #ccc;
+  border-radius:6px; font-size:15px;
+}
+
+input:focus, textarea:focus {
+  border-color:#007bff; outline:none; box-shadow:0 0 4px #007bff66;
+}
+
+button {
+  background:#007bff; color:#fff; padding:10px;
+  border:none; border-radius:6px; cursor:pointer; font-size:16px;
+  transition:0.3s;
+}
+
+button:hover {
+  background:#0056b3;
+}
+footer {
+  background-color: #000;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9em;
+  border-top: 3px solid #ff6600;
+}
+
+
+@media (max-width: 768px) {
+  .container.inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .container.inner > div {
+    flex: 1 1 100%;
+  }
+
+  .hero-card img {
+    max-width: 90%;
+  }
+
+  .container.inner h1 {
+    font-size: 1.8em;
+  }
+}
+    </style>
+</head>
+<body>
+     <header class="main-banner">
+        <div class="banner">
+            <div class="banner-content">
+                <h1>Khoa CNTT – Đại học Đại Nam</h1>
+                <marquee>Chào mừng bạn đến với khoa công nghệ thông tin</marquee>
+            </div>
+        </div>
+        <div class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="#">
+                    <div class="logo">CNTT-DNU</div>
+                    <span>Đại Nam</span>
+                </a>
+                <nav aria-label="chính">
+                    <div id="menu">
+                        <ul>
+                            <li><a href="index.html">Trang chủ</a></li>
+                            <li><a href="gioithieu.html">Giới thiệu</a></li>
+                            <li><a href="tintuc.html">Tin tức</a></li>
+                            <li><a href="lienhe.html">Liên hệ</a></li>
+                            <li>
+                                <a href="#">Đào tạo</a>
+                                <ul>
+                                    <li><a href="#">Đại học</a></li>
+                                    <li><a href="#">Thạc sĩ</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Sinh Viên</a>
+                                <ul>
+                                    <li><a href="#">CLB</a></li>
+                                    <li><a href="#">Học Bổng</a></li>
+                                    <li><a href="#">Việc Làm</a></li>
+                                </ul>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+            <section>
+                <h2>Liên hệ với chúng tôi</h2>
+                <form action="#" method="post">
+                 <label for="name">Họ và tên:</label>
+                 <input type="text" id="name" name="name" placeholder="Nhập họ tên của bạn" required> <br>
+                 <label for="email">Email:</label>
+                 <input type="email" id="email" name="email" placeholder="Nhập email của bạn" required><br>
+                 <label for="subject">Chủ đề:</label>
+                 <input type="text" id="subject" name="subject" placeholder="Nhập chủ đề" required> <br>
+                 <label for="massage">Nội dung</label>
+                 <textarea name="massage" id="massage" rows="5" placeholder="Nhập nội dung liên hệ..." required></textarea> <br>
+                 <button type="submit">Gửi</button>
+            </section>
+        </main>
+        <footer>&copy; 2025 Hồ Huy Hoàng</footer>
+</body>
+</html>
