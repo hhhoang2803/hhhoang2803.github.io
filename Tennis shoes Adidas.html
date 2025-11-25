@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .banner {
+  background-image: url(sport.png); 
+  background-size: contain;     
+  background-position: center; 
+  height: 300px;              
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgb(243, 240, 240);
+  text-align: center;
+  position: relative;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4); 
+}
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content h1 {
+  font-size: 42px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.banner-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.banner-btn {
+  background-color: #121111;
+  color: #000;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.banner-btn:hover {
+  background-color: #000;
+  color: #151515;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header.nav {
+  background: #111;
+  color: rgb(27, 26, 26);
+  padding: 10px 0;
+  border-bottom: 3px solid #ff6600;
+}
+
+.container.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  color: rgb(12, 12, 12);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 22px;
+}
+.logo {
+  background: #ff6600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-right: 8px;
+  color: white;
+}
+#menu {
+  background: #131212;
+}
+
+#menu ul {
+  list-style: none;
+  position: relative;
+}
+
+#menu > ul {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+#menu ul li {
+  position: relative;
+}
+
+#menu ul li a {
+  display: block;
+  color: rgb(182, 175, 175);
+  text-decoration: none;
+  padding: 10px 15px;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+#menu ul li a:hover {
+  background: #ff6600;
+  color: white;
+  border-radius: 5px;
+}
+#menu ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #000000;
+  min-width: 200px;
+  z-index: 999;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+#menu ul li:hover > ul {
+  display: block;
+  animation: dropdown 0.25s ease-in-out;
+}
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#menu ul ul ul {
+  top: 0;
+  left: 100%;
+  background: #0d0d0d;
+  border-radius: 6px;
+}
+#menu ul ul li a {
+  padding: 10px;
+  border-bottom: 1px solid #555;
+}
+
+#menu ul ul li:last-child a {
+  border-bottom: none;
+}
+
+#menu ul ul li a:hover {
+  background: #ff6600;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search input {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background: #222;
+  color: white;
+}
+
+.btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #ff6600;
+  color: #ff6600;
+}
+
+.btn-outline:hover {
+  background: #ff6600;
+  color: white;
+}
+
+.btn-primary {
+  background: #ff6600;
+  color: rgb(18, 17, 17);
+}
+
+.btn-primary:hover {
+  background: #ff8533;
+}
+        .product-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+  background: #fff;
+}
+.product:hover {
+  transform: translateY(-5px);
+}
+.product img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+.color-dots {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px 0;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+.dot.blue { background: #002366; }
+.dot.green { background: #004d00; }
+.dot.olive { background: #666633; }
+.dot.black { background: #000; }
+.dot.brown { background: #7b3f00; }
+.dot.gold { background: #b8860b; }
+.dot.pink { background:pink ;}
+.dot.orange { background:orange ;}
+.product {
+  width: 280px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.status {
+  color: #d1411e;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-transform: capitalize;
+}
+
+.status.best {
+  color: #b23a00;
+}
+
+.product-info h3 {
+  font-size: 18px;
+  margin: 0;
+  color: #111;
+}
+
+.category {
+  color: #555;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 18px;
+  color: #111;
+  margin-top: 5px;
+}
+footer {
+  background-color: #253f40;
+  color: white;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 120px; 
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 8px; 
+}
+
+footer a {
+  color: #ff6600;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+     <header class="main-header">
+  <div class="banner">
+    <div class="banner-content">
+      <h1>NEW COLLECTION</h1>
+      <marquee>Khám phá những thiết kế mới nhất 2025</marquee>
+      <p>Hotline: 0878338199</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <div class="logo">H3</div>
+        <span>HHH SPORT</span>
+      </a>
+
+      <nav aria-label="Chính">
+        <div id="menu">
+          <ul>
+            <li><a href="uudiem.html">Ưu điểm</a></li>
+            <li><a href="liênh.html">Liên hệ</a></li>
+            <li><a href="trangchu.html">Trang chủ</a></li>
+            <li>
+              <a href="#">Sản phẩm</a>
+              <ul>
+                <li>
+                  <a href="#">Running Shoes</a>
+                  <ul>
+                    <li>
+                      <a href="Running Shoes nike.html">Nike</a>
+                      <ul>
+                        <li><a href="#">Nike Vomero</a></li>
+                        <li><a href="#">Nike Zoom Fly</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="Running Shoes adidas.html">Adidas</a>
+                      <ul>
+                        <li><a href="#">Adizero Adios Pro</a></li>
+                        <li><a href="#">Adizero Takumi Sen</a></li>
+
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="Running Shoes asics.html">Asics</a>
+                      <ul>
+                        <li><a href="#">Gel-Kayano</a></li>
+                        <li><a href="#">Gel-Nimbus</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#">Sneakers</a>
+                  <ul>
+                    <li>
+                      <a href="sneaker nike.html">Nike</a>
+                      <ul>
+                        <li><a href="#">Air Force 1</a></li>
+                        <li><a href="#">Air Jordan</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="sneaker adidas.html">Adidas</a>
+                      <ul>
+                        <li><a href="#">Stan Smith</a></li>
+                        <li><a href="#">Yeezy</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="sneaker gucci.html">Gucci</a>
+                      <ul>
+                        <li><a href="#">Gucci Ace Sneaker</a></li>
+                        <li><a href="#">Rhyton</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="sneaker balenciaga.html">Balenciaga</a>
+                      <ul>
+                        <li><a href="#">Triple S</a></li>
+                        <li><a href="#">Speed Trainer</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#">Tennis Shoes</a>
+                  <ul>
+                    <li>
+                      <a href="Tennis shoes nike.html">Nike</a>
+                      <ul>
+                        <li><a href="#">NikeCourt Air Zoom Vapor</a></li>
+                        <li><a href="#">NikeCourt Air Zoom Vapor Cage</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="Tennis shoes Adidas.html">Adidas</a>
+                      <ul>
+                        <li><a href="#">Adidas Barricade</a></li>
+                        <li><a href="#">Adidas Adizero Ubersonic</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#">Basketball Shoes</a>
+                  <ul>
+                    <li>
+                      <a href="Basketball nike.html">Nike</a>
+                      <ul>
+                        <li><a href="#">Nike LeBron</a></li>
+                        <li><a href="#">Jordan Luka</a></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="Basketball Adidas.html">Adidas</a>
+                      <ul>
+                        <li><a href="#">Adidas AE</a></li>
+                        <li><a href="#">Adidas Harden</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <div class="search" role="search">
+        <input type="search" placeholder="Tìm: Nike, Adidas..." aria-label="Tìm kiếm sản phẩm" />
+        <button class="btn btn-outline" aria-label="Tìm">Tìm</button>
+        <button class="btn btn-primary" aria-label="Xem giỏ hàng">Giỏ hàng</button>
+      </div>
+    </div>
+  </div>
+</header>
+     <main class="center">
+    <section class="product-list">
+    <div class="product">
+      <img src="Tennis Avaflash Low.jpg" alt=" Tennis Avaflash Low">
+      <div class="color-dots">
+        <span class="dot blue"></span>
+        <span class="dot green"></span>
+        <span class="dot olive"></span>
+        <span class="dot black"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Just In</p>
+        <h3>Tennis Avaflash Low</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$92</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="Tennis Barricade 13.jpg" alt="Tennis Barricade 13">
+      <div class="color-dots">
+        <span class="dot blue"></span>
+        <span class="dot green"></span>
+        <span class="dot olive"></span>
+        <span class="dot black"></span>
+        <span class="dot pink"></span>
+        <span class="dot orange"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Just In</p>
+        <h3>Tennis Barricade 13</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$167</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="Tennis ABLAZE GRAND.jpg" alt="Tennis ABLAZE GRAND">
+      <div class="color-dots">
+        <span class="dot brown"></span>
+        <span class="dot olive"></span>
+        <span class="dot gold"></span>
+        <span class="dot black"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Best Seller</p>
+        <h3>Tennis ABLAZE GRAND</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$146</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="Barreda.jpg" alt="Barreda">
+      <div class="color-dots">
+        <span class="dot brown"></span>
+        <span class="dot olive"></span>
+        <span class="dot gold"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Just In</p>
+        <h3>Barreda</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$240</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="ennis Gamecourt 2.0.jpg" alt="Tennis Gamecourt 2.0">
+      <div class="color-dots">
+        <span class="dot blue"></span>
+        <span class="dot olive"></span>
+        <span class="dot gold"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Best Seller</p>
+        <h3>Tennis Gamecourt 2.0</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$155</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="Tennis Adizero Ubersonic 5.jpg" alt="Tennis Adizero Ubersonic 5">
+      <div class="color-dots">
+        <span class="dot green"></span>
+        <span class="dot black"></span>
+        <span class="dot gold"></span>
+        <span class="dot red"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Best Seller</p>
+        <h3>Tennis Adizero Ubersonic 5</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$280</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="NikeCourt Air Zoom Vapor.jpg" alt="NikeCourt Air Zoom Vapor">
+      <div class="color-dots">
+        <span class="dot brown"></span>
+        <span class="dot red"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Best Seller</p>
+        <h3>NikeCourt Air Zoom Vapor</h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$190</p>
+      </div>
+    </div>
+    <div class="product">
+      <img src="Tennis Courtjam Control 3.jpg" alt="Tennis Courtjam Control 3 ">
+      <div class="color-dots">
+        <span class="dot white"></span>
+        <span class="dot black"></span>
+        <span class="dot brown"></span>
+      </div>
+      <div class="product-info">
+        <p class="status">Best Seller</p>
+        <h3>Tennis Courtjam Control 3 </h3>
+        <p class="category">Men's Shoes</p>
+        <p class="price">$136</p>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+  <div class="footer-container row">
+    <img src="sport.png" alt="HHH3 Sneaker Logo" class="footer-logo">
+    <div>
+      <p>© 2025 HHH3 SPORT </p>
+      <p>Hotline: <a href="tel:0878338199">0878338199</a>| Email: hhhoang2803@gmal.com</p>
+      <p> Địa chỉ : 199 Phùng Hưng , Hà Đông , Hà Nội</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
